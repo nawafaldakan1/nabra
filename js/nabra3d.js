@@ -22,7 +22,7 @@ const M = {
   lacquer: (c = C.olive) => new THREE.MeshPhysicalMaterial({ color: c, metalness: 0.05, roughness: 0.48, clearcoat: 0.8, clearcoatRoughness: 0.22 }),
   anodized: (c = C.oliveD) => new THREE.MeshPhysicalMaterial({ color: c, metalness: 0.75, roughness: 0.34, clearcoat: 0.3 }),
   paper: (c = C.paper) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.92 }),
-  cloth: (c = C.olive) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.85, sheen: 1, sheenColor: new THREE.Color(C.oliveL), sheenRoughness: 0.6 })
+  cloth: (c = C.olive) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.85, sheen: 0.45, sheenColor: new THREE.Color('#5E6A45'), sheenRoughness: 0.7 })
 };
 
 /* ---------- canvas textures ---------- */
@@ -349,9 +349,9 @@ const SCENES = {
   // Slide 8: the Nabra book, cloth cover with gold foil title.
   book(el, opts) {
     const S = stage(el, { cam: [0, 0.7, 7.3], target: [0, 0, 0], fov: 30, bleed: 60, float: 0.1, sway: 0, ry: -0.4, rx: 0.1, ...opts });
-    const bk = hardcover({ w: 1.5, h: 2.05, d: 0.42, cover: C.olive, title: 'نَبْرَة', titleSize: 150 });
+    const bk = hardcover({ w: 1.5, h: 2.05, d: 0.42, cover: opts.cover || '#3F4930', title: 'نَبْرَة', titleSize: 200 });
     S.root.add(bk);
-    S.ticks.push((t) => { if (!REDUCE) bk.rotation.y = t * 0.5; });
+    S.ticks.push((t) => { if (!REDUCE && opts.spin !== false) bk.rotation.y = t * 0.5; });
     const sh = contactShadow(2.6, 1, 0.55); sh.position.y = -1.45; S.scene.add(sh);
     S.start();
   }

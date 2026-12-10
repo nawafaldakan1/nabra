@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نبرة: عرض ثلاثي الأبعاد</title>
+<meta name="claude:search" content="عرض تقديمي تفاعلي ثلاثي الأبعاد من ثماني شرائح عن تطبيق نبرة للكتب الصوتية. يسحب المشاهد بالماوس لتدوير المجسمات، ويحرّك أشرطة الأيام والدقائق ليرى السرعة المطلوبة، ويحرك موجة الصوت. ألوان زيتونية داكنة وذهبية بخط كوفي عربي. Interactive 3D slide deck, audiobook app pitch.">
+<style>
+html,body{margin:0;height:100%;height:100dvh;background:#0B0E08;overflow:hidden;font-family:'Readex Pro',Tahoma,sans-serif}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;transform:translate(-50%,-50%);overflow:hidden;background:#1A1F14}
+.fr{position:absolute;inset:0;width:1280px;height:720px;border:0;background:#1A1F14;opacity:0;transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1),filter .75s ease}
+@media (prefers-reduced-motion:reduce){.fr{transition:opacity .3s linear}}
+#bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:rgba(26,31,20,.85);border:1px solid #4F5A3A;opacity:.25;transition:opacity .3s}
+#bar:hover,#bar:focus-within{opacity:1}
+#bar button{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#F4F0E4;cursor:pointer;display:grid;place-items:center}
+#bar button:hover{background:#2B3220}
+#bar button:focus-visible{outline:2px solid #D9C08A}
+#count{min-width:64px;text-align:center;color:#D9C08A;font-size:15px}
+@media (hover:none){#bar{opacity:1}}
+@media (max-height:500px) and (orientation:landscape){#bar{left:auto;right:calc(6px + env(safe-area-inset-right));bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;gap:2px;padding:4px}#bar button{width:40px;height:40px}#count{min-width:0;font-size:12px}}
+#rot{display:none;position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:rgba(26,31,20,.92);border:1px solid #4F5A3A;color:#F4F0E4;font-size:14px;white-space:nowrap}
+#rot button{border:0;background:transparent;color:#D9C08A;font-size:18px;width:32px;height:32px;cursor:pointer}
+@media (orientation:portrait) and (max-width:820px){#rot.show{display:flex}}
+@media (orientation:portrait){body.rot #bar{left:calc(32px + env(safe-area-inset-left));top:50%;bottom:auto;transform:translate(-50%,-50%) rotate(90deg);opacity:1}body.rot #rot{display:none}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage"><iframe class="fr" title="شريحة"></iframe><iframe class="fr" title="شريحة"></iframe></div></div>
+<div id="rot" class="show" role="status"><span>اضغط زر التكبير ⛶ ودوّر الجوال</span><button aria-label="إخفاء" onclick="this.parentNode.classList.remove('show')">×</button></div>
+<div id="bar">
+<button id="prev" aria-label="الشريحة السابقة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<span id="count" dir="ltr">1 / 8</span>
+<button id="next" aria-label="الشريحة التالية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<button id="fs" aria-label="ملء الشاشة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<script>
+var SLIDES=["slides/slide-1.html","slides/slide-2.html","slides/slide-3.html","slides/slide-4.html","slides/slide-5.html","slides/slide-6.html","slides/slide-7.html","slides/slide-8.html"];
+var MODE='src',i=-1,cur=0,tok=0,fr=[].slice.call(document.querySelectorAll('.fr')),st=document.getElementById('stage');
+function fit(){var v=window.visualViewport,w=v?v.width:innerWidth,h=v?v.height:innerHeight;var r=document.body.classList.contains('rot')&&h>w;var s=r?Math.min(h/1280,w/720):Math.min(w/1280,h/720);st.style.transform='translate(-50%,-50%)'+(r?' rotate(90deg)':'')+' scale('+s+')';}
+function rot(){document.body.classList.add('rot');document.getElementById('rot').classList.remove('show');fit();}
+function load(f,n){if(MODE==='src')f.src=SLIDES[n];else f.srcdoc=SLIDES[n];}
+function show(n){
+  n=Math.max(0,Math.min(SLIDES.length-1,n));if(n===i)return;
+  var dir=n>i?1:-1,first=i<0,t=++tok,old=fr[cur],nx=fr[1-cur];i=n;
+  document.getElementById('count').textContent=(i+1)+' / '+SLIDES.length;
+  nx.style.transition='none';nx.style.opacity='0';nx.style.zIndex='1';
+  nx.style.transform=first?'scale(1.03)':'translateX('+(dir>0?-70:70)+'px) scale(1.02)';nx.style.filter='blur(6px)';
+  nx.onload=function(){
+    if(t!==tok)return;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      nx.style.transition='';nx.style.zIndex='2';nx.style.opacity='1';nx.style.transform='none';nx.style.filter='none';
+      if(!first){old.style.zIndex='1';old.style.opacity='0';old.style.transform='translateX('+(dir>0?70:-70)+'px) scale(.97)';old.style.filter='blur(6px)';}
+      cur=fr.indexOf(nx);try{nx.contentWindow.focus();}catch(e){}
+      setTimeout(function(){if(t===tok&&!first){old.onload=null;if(MODE==='src')old.src='about:blank';else old.srcdoc='';}},900);
+    });});
+  };
+  load(nx,n);
+}
+function key(k){if(k==='ArrowLeft'||k===' '||k==='PageDown'||k==='Enter')show(i+1);else if(k==='ArrowRight'||k==='PageUp'||k==='Backspace')show(i-1);else if(k==='Home')show(0);else if(k==='End')show(SLIDES.length-1);else if(k==='f'||k==='F')full();}
+function full(){var d=document,el=d.documentElement;
+  if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return;}
+  if(d.body.classList.contains('rot')){d.body.classList.remove('rot');fit();return;}
+  var req=el.requestFullscreen||el.webkitRequestFullscreen,portrait=innerHeight>innerWidth&&innerWidth<820;
+  if(portrait)rot();
+  if(req){try{var p=req.call(el);if(p&&p.catch)p.catch(function(){if(!portrait&&innerHeight>innerWidth)rot();});}catch(e){}}
+  else if(!portrait&&innerHeight>innerWidth)rot();
+}
+addEventListener('keydown',function(e){key(e.key);});
+addEventListener('message',function(e){if(e.data&&e.data.nbKey)key(e.data.nbKey);});
+document.getElementById('next').onclick=function(){show(i+1);};
+document.getElementById('prev').onclick=function(){show(i-1);};
+document.getElementById('fs').onclick=full;
+addEventListener('resize',fit);addEventListener('orientationchange',function(){setTimeout(fit,250);});if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();show(0);
+</script>
+</body>
+</html>

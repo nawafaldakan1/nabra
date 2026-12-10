@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نَبْرَة: غلاف المشروع</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400..700&family=Readex+Pro:wght@300..600&display=swap" rel="stylesheet">
+<style>
+/* Cover image for the repository (1280x640, GitHub social preview size).
+   Same world as the deck: night library, olive cloth, gold foil. */
+html,body{margin:0;background:#0B0E08;min-height:100%}
+body{display:grid;place-items:center;min-height:100vh;font-family:'Readex Pro',Tahoma,sans-serif}
+#cover{position:relative;width:1280px;height:640px;overflow:hidden;background:radial-gradient(120% 90% at 22% 40%,#262D1C 0%,#1A1F14 55%,#13170E 100%);color:#F4F0E4}
+.floor{position:absolute;left:-320px;right:-320px;bottom:-330px;height:640px;transform:perspective(900px) rotateX(72deg);background-image:linear-gradient(#323B27 1px,transparent 1px),linear-gradient(90deg,#323B27 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:linear-gradient(to top,#000 30%,transparent 85%);mask-image:linear-gradient(to top,#000 30%,transparent 85%)}
+.glow{position:absolute;left:130px;top:120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(217,192,138,.16),transparent 65%)}
+.text{position:absolute;right:96px;top:110px;width:600px}
+.kicker{margin:0 0 6px;font-size:20px;color:#B5B49C;letter-spacing:0}
+h1{margin:0;font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:172px;line-height:1.05;color:#D9C08A;text-shadow:0 1px 0 #B89A5B,0 2px 0 #A88B4E,0 3px 0 #9A7E44,0 4px 0 #8C723B,0 5px 0 #7D6428,0 6px 0 #6E5822,0 7px 0 #5F4C1D,0 22px 34px rgba(0,0,0,.55)}
+.sub{margin:18px 0 0;font-size:30px;font-weight:500;line-height:1.35;color:#F4F0E4}
+.en{margin:6px 0 0;font-size:19px;color:#B5B49C;direction:ltr;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.chips span{height:38px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;border:1px solid #4F5A3A;background:rgba(35,42,27,.8);font-size:16px;color:#E9E1C8;direction:ltr}
+.sign{position:absolute;right:96px;bottom:44px;font-size:17px;color:#B5B49C}
+.sign b{color:#F4F0E4;font-weight:600}
+#book{position:absolute;left:150px;top:110px;width:380px;height:420px}
+.bar{position:absolute;left:96px;bottom:52px;display:flex;align-items:flex-end;gap:5px;height:40px}
+.bar i{width:5px;border-radius:99px;background:#4F5A3A}
+.bar i:nth-child(4n){background:#D9C08A}
+</style>
+</head>
+<body>
+<div id="cover">
+  <div class="glow"></div>
+  <div class="floor"></div>
+  <div id="book"></div>
+  <div class="text">
+    <p class="kicker">تصميم عرض تقديمي</p>
+    <h1>نَبْرَة</h1>
+    <p class="sub">عرض تفاعلي بمجسمات ثلاثية الأبعاد<br>يتحكم فيها المشاهد بيده</p>
+    <p class="en">Interactive 3D presentation design</p>
+    <div class="chips"><span>Three.js</span><span>WebGL</span><span>Motion design</span><span>Arabic RTL</span></div>
+  </div>
+  <div class="bar" aria-hidden="true"></div>
+  <p class="sign"><b>نواف الدكان</b> · نظم المعلومات، جامعة الملك سعود</p>
+</div>
+<script>
+{
+  const bar = document.querySelector('.bar');
+  const h = [12,26,34,18,14,22,30,38,20,16,28,36,24,14,18,30,22,12];
+  bar.innerHTML = h.map(v => `<i style="height:${v}px"></i>`).join('');
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">import { run } from "./js/nabra3d.js"; run("book", document.getElementById("book"), { bleed: 0, cam: [0, 0.5, 6.4], ry: -0.55, rx: 0.12 });</script>
+</body>
+</html>

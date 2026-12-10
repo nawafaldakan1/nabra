@@ -10,8 +10,6 @@
 
 **شاهد العرض:** https://nawafaldakan1.github.io/nabra/
 
-<p align="center"><img src="screenshots/demo.gif" alt="تدوير المجسمات وتحريك الأشرطة داخل العرض" width="100%"></p>
-
 ---
 
 ## الفكرة التصميمية
